@@ -16,7 +16,7 @@ function App() {
     <SmoothScroll>
       <CustomCursor />
       <Navbar />
-      <main className="bg-navy-900 min-h-screen text-white selection:bg-sapphire selection:text-white relative">
+      <main className="bg-navy-900 min-h-screen text-white selection:bg-sapphire selection:text-white relative overflow-x-hidden">
         <div className="fixed inset-0 z-0 pointer-events-none">
           <div className="absolute inset-0 bg-gradient-to-b from-navy-900 via-navy-900 to-sapphire/20 opacity-20" />
           <div className="absolute top-[-10%] left-[-10%] w-[40%] h-[40%] bg-sapphire/20 rounded-full blur-[120px] opacity-30 mix-blend-screen animate-blob" />

@@ -1,15 +1,29 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useState, useRef } from 'react';
 import { motion } from 'framer-motion';
 
 const CustomCursor = () => {
-    const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+    const cursorRef = useRef(null);
+    const trailerRef = useRef(null);
     const [isHovered, setIsHovered] = useState(false);
 
     useEffect(() => {
-        const updateMousePosition = (e) => {
-            setMousePosition({ x: e.clientX, y: e.clientY });
+        const cursor = cursorRef.current;
+        const trailer = trailerRef.current;
+        let mouseX = 0;
+        let mouseY = 0;
+        let trailerX = 0;
+        let trailerY = 0;
 
-            // Check if hovering over clickable elements
+        const onMouseMove = (e) => {
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+
+            // Immediate update for main dot
+            if (cursor) {
+                cursor.style.transform = `translate3d(${mouseX - 8}px, ${mouseY - 8}px, 0)`;
+            }
+
+            // Check hover
             const target = e.target;
             const isClickable = target.tagName === 'BUTTON' ||
                 target.tagName === 'A' ||
@@ -19,44 +33,38 @@ const CustomCursor = () => {
             setIsHovered(!!isClickable);
         };
 
-        window.addEventListener('mousemove', updateMousePosition);
+        const animateTrailer = () => {
+            // Lerp for trailer
+            trailerX += (mouseX - trailerX) * 0.15;
+            trailerY += (mouseY - trailerY) * 0.15;
+
+            if (trailer) {
+                trailer.style.transform = `translate3d(${trailerX - 16}px, ${trailerY - 16}px, 0) scale(${isHovered ? 1.5 : 1})`;
+            }
+
+            requestAnimationFrame(animateTrailer);
+        };
+
+        window.addEventListener('mousemove', onMouseMove);
+        const animationId = requestAnimationFrame(animateTrailer);
 
         return () => {
-            window.removeEventListener('mousemove', updateMousePosition);
+            window.removeEventListener('mousemove', onMouseMove);
+            cancelAnimationFrame(animationId);
         };
-    }, []);
+    }, [isHovered]);
 
     return (
-        <div className="fixed top-0 left-0 w-full h-full pointer-events-none z-[9999] hidden md:block">
-            <motion.div
-                className={`fixed top-0 left-0 w-4 h-4 rounded-full mix-blend-difference bg-white`}
-                animate={{
-                    x: mousePosition.x - (isHovered ? 16 : 0),
-                    y: mousePosition.y - (isHovered ? 16 : 0),
-                    width: isHovered ? 32 : 16,
-                    height: isHovered ? 32 : 16,
-                }}
-                transition={{
-                    type: "spring",
-                    stiffness: 500,
-                    damping: 28,
-                }}
-                style={{
-                    boxShadow: "0 0 10px rgba(0, 255, 255, 0.5)"
-                }}
+        <div className="fixed top-0 left-0 w-full h-full pointer-events-none z-[9999] hidden md:block mix-blend-difference">
+            <div
+                ref={cursorRef}
+                className={`fixed top-0 left-0 w-4 h-4 bg-white rounded-full transition-transform duration-75 ease-out shadow-[0_0_10px_rgba(255,255,255,0.8)]`}
+                style={{ willChange: 'transform' }}
             />
-            <motion.div
-                className="fixed top-0 left-0 w-8 h-8 border border-sapphire rounded-full opacity-50"
-                animate={{
-                    x: mousePosition.x - 16,
-                    y: mousePosition.y - 16,
-                    scale: isHovered ? 1.5 : 1,
-                }}
-                transition={{
-                    type: "spring",
-                    stiffness: 250,
-                    damping: 20,
-                }}
+            <div
+                ref={trailerRef}
+                className={`fixed top-0 left-0 w-8 h-8 border border-white/50 rounded-full transition-all duration-300 ease-out`}
+                style={{ willChange: 'transform' }}
             />
         </div>
     );

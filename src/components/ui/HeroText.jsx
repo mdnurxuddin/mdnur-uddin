@@ -27,7 +27,7 @@ const HeroText = () => {
     };
 
     return (
-        <div className="absolute top-0 left-0 w-full h-full z-10 pointer-events-none flex flex-col md:flex-row items-center justify-center gap-12 md:gap-32 px-6 md:px-12">
+        <div className="absolute top-0 left-0 w-full h-full z-10 pointer-events-none flex flex-col md:flex-row items-center justify-center gap-12 md:gap-32 px-4 md:px-12">
             {/* Text Section (Left) */}
             <motion.div
                 variants={container}
@@ -52,7 +52,7 @@ const HeroText = () => {
                     Architect of the Virtual World
                 </motion.p>
 
-                <motion.div variants={item} className="flex items-center gap-2 mb-8">
+                <motion.div variants={item} className="flex items-center justify-center md:justify-start gap-2 mb-8">
                     <div className="w-2 h-2 bg-green-500 rounded-full animate-pulse shadow-[0_0_10px_#22c55e]" />
                     <span className="text-sm text-gray-300 font-mono tracking-widest uppercase">Available for Project</span>
                 </motion.div>
