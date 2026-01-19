@@ -13,6 +13,7 @@ const CustomCursor = () => {
         let mouseY = 0;
         let trailerX = 0;
         let trailerY = 0;
+        let isHovered = false;
 
         const onMouseMove = (e) => {
             mouseX = e.clientX;
@@ -30,7 +31,8 @@ const CustomCursor = () => {
                 target.closest('button') ||
                 target.closest('a') ||
                 target.classList.contains('cursor-pointer');
-            setIsHovered(!!isClickable);
+
+            isHovered = !!isClickable;
         };
 
         const animateTrailer = () => {
@@ -52,7 +54,7 @@ const CustomCursor = () => {
             window.removeEventListener('mousemove', onMouseMove);
             cancelAnimationFrame(animationId);
         };
-    }, [isHovered]);
+    }, []);
 
     return (
         <div className="fixed top-0 left-0 w-full h-full pointer-events-none z-[9999] hidden md:block mix-blend-difference">

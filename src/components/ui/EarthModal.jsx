@@ -15,7 +15,7 @@ const EarthModal = ({ isOpen, onClose }) => {
     return createPortal(
         <AnimatePresence>
             {isOpen && (
-                <div className="fixed inset-0 z-[10000] flex items-center justify-center">
+                <div className="fixed inset-0 z-[10000] flex items-end md:items-center justify-center pb-10 md:pb-0">
                     {/* Backdrop Blur & Overlay */}
                     <motion.div
                         initial={{ opacity: 0 }}
@@ -31,7 +31,7 @@ const EarthModal = ({ isOpen, onClose }) => {
                         animate={{ scale: 1, opacity: 1, y: 0 }}
                         exit={{ scale: 0.9, opacity: 0, y: 20 }}
                         transition={{ type: "spring", damping: 25, stiffness: 300 }}
-                        className="relative w-full max-w-3xl mx-4 overflow-hidden rounded-2xl border border-cyan-500/10 bg-navy-900/90 backdrop-blur-xl shadow-[0_0_50px_rgba(6,182,212,0.1)] z-50"
+                        className="relative w-full max-w-3xl mx-4 mt-16 md:mt-0 overflow-hidden rounded-2xl border border-cyan-500/10 bg-navy-900/90 backdrop-blur-xl shadow-[0_0_50px_rgba(6,182,212,0.1)] z-50 text-left"
                     >
                         {/* Decorative Gradient Lines */}
                         <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-cyan-500 to-transparent opacity-50" />
@@ -53,7 +53,7 @@ const EarthModal = ({ isOpen, onClose }) => {
                         </div>
 
                         {/* Body */}
-                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 p-4 md:p-6 max-h-[80vh] md:max-h-[70vh] overflow-y-auto custom-scrollbar bg-navy-900/30">
+                        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 md:gap-5 p-4 md:p-6 max-h-[65vh] md:max-h-[70vh] overflow-y-auto custom-scrollbar bg-navy-900/30">
                             {/* Visual/Stats Column */}
                             <div className="space-y-1 md:space-y-2">
                                 {/* Futuristic Map Image */}
@@ -127,9 +127,23 @@ const EarthModal = ({ isOpen, onClose }) => {
                         </div>
 
                         {/* Footer decorative */}
-                        <div className="p-4 border-t border-white/5 bg-navy-900/50 flex justify-between items-center text-[10px] text-white/30 uppercase tracking-widest">
+                        <div className="p-4 border-t border-white/5 bg-navy-900/50 flex justify-between items-center text-[10px] text-white/30 uppercase tracking-widest relative z-20">
                             <span>Coords: 23.68° N, 90.35° E</span>
                             <span>System Status: Online</span>
+                        </div>
+
+                        {/* Scroll Indicator Overlay - Visible on Mobile especially */}
+                        <div className="absolute bottom-[50px] left-0 w-full h-12 bg-gradient-to-t from-navy-900/90 to-transparent pointer-events-none md:hidden flex justify-center items-end pb-2 z-10">
+                            <motion.div
+                                animate={{ y: [0, 5, 0], opacity: [0.5, 1, 0.5] }}
+                                transition={{ duration: 1.5, repeat: Infinity }}
+                                className="flex flex-col items-center gap-1"
+                            >
+                                <span className="text-[10px] text-cyan-400/70 uppercase tracking-widest font-mono">Scroll</span>
+                                <svg width="10" height="6" viewBox="0 0 10 6" fill="none" className="text-cyan-400/70">
+                                    <path d="M1 1L5 5L9 1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
+                                </svg>
+                            </motion.div>
                         </div>
                     </motion.div>
                 </div>
