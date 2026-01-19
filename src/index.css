@@ -1,0 +1,57 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+body {
+  margin: 0;
+  background-color: #0A1128;
+  font-family: 'Inter', sans-serif;
+  overflow-x: hidden;
+  cursor: none;
+  /* For custom cursor */
+}
+
+/* Scrollbar hiding (we use Lenis or custom) */
+::-webkit-scrollbar {
+  width: 0px;
+  background: transparent;
+}
+
+@layer utilities {
+  .global-glow-active::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 9999;
+    pointer-events: none;
+    animation: cyber-flash 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  }
+}
+
+@keyframes cyber-flash {
+  0% {
+    box-shadow: inset 0 0 0 transparent;
+    background-color: transparent;
+  }
+
+  15% {
+    box-shadow: inset 0 0 100px 30px rgba(6, 182, 212, 0.6);
+    background-color: rgba(6, 182, 212, 0.1);
+    backdrop-filter: brightness(1.2) contrast(1.1);
+  }
+
+  100% {
+    box-shadow: inset 0 0 0 transparent;
+    background-color: transparent;
+    backdrop-filter: brightness(1) contrast(1);
+  }
+}
